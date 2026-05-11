@@ -4,7 +4,7 @@ Dashboard d'administration complet, conçu pour démontrer les bonnes pratiques 
 
 ## Demo
 
-🔗 [Voir la démo en ligne](https://admin-dashboard-ievi.vercel.app)  
+🔗 [Voir la démo en ligne](https://admin-dashboard-two-bice-35.vercel.app/)  
 📁 [Code source](https://github.com/IEvianI/admin-dashboard)
 
 ## Stack technique
