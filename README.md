@@ -1,27 +1,81 @@
-# React + TypeScript + Vite
+# Admin Dashboard — React + TypeScript
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Dashboard d'administration complet, conçu pour démontrer les bonnes pratiques du développement front-end moderne avec React et TypeScript.
 
-Currently, two official plugins are available:
+## Demo
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+🔗 [Voir la démo en ligne](https://admin-dashboard-ievi.vercel.app)  
+📁 [Code source](https://github.com/IEvianI/admin-dashboard)
 
-## Expanding the ESLint configuration
+## Stack technique
 
-If you are developing a production application, we recommend updating the configuration to enable type aware lint rules:
+| Outil | Rôle |
+|---|---|
+| React 18 + TypeScript | UI et typage strict |
+| Vite | Build tool ultra-rapide |
+| Tailwind CSS v3 | Styling utility-first + dark mode |
+| React Router v6 | Navigation SPA |
+| TanStack Query v5 | Data fetching, cache, loading states |
+| Zustand | State management global (dark mode, sidebar) |
+| Recharts | Graphiques interactifs |
+| Lucide React | Icônes |
 
-- Configure the top-level `parserOptions` property like this:
+## Fonctionnalités
 
-```js
-   parserOptions: {
-    ecmaVersion: 'latest',
-    sourceType: 'module',
-    project: ['./tsconfig.json', './tsconfig.node.json'],
-    tsconfigRootDir: __dirname,
-   },
+### Dashboard
+- KPIs animés (revenus, utilisateurs, projets, taux de conversion)
+- Graphique revenus & dépenses (Area Chart)
+- Graphique croissance utilisateurs (Bar Chart)
+- Activité récente en temps réel
+- Répartition des rôles
+
+### Utilisateurs
+- Table paginée avec 20 utilisateurs
+- Recherche par nom, email, département
+- Filtres par rôle et statut
+- CRUD complet : créer, modifier, supprimer
+- Confirmation de suppression inline
+
+### Analytics
+- Résumé annuel (revenu, profit, acquisition, churn)
+- Graphique de profit mensuel (Line Chart)
+- Tableau de données mensuel détaillé
+
+### Paramètres
+- Formulaire profil éditable
+- Toggle dark mode persisté (localStorage)
+- Préférences de notifications
+- Section sécurité / mot de passe
+
+## Architecture
+
+```
+src/
+├── components/
+│   ├── layout/     # Sidebar, Header, Layout
+│   ├── ui/         # Card, Badge, Avatar, StatsCard, Spinner
+│   └── charts/     # RevenueChart, UserGrowthChart, ProfitChart
+├── pages/          # DashboardPage, UsersPage, AnalyticsPage, SettingsPage
+├── hooks/          # useUsers, useStats (React Query)
+├── store/          # useAppStore (Zustand)
+├── services/       # mockApi (données simulées)
+├── types/          # Types TypeScript
+└── utils/          # Formateurs (currency, date, number)
 ```
 
-- Replace `plugin:@typescript-eslint/recommended` to `plugin:@typescript-eslint/recommended-type-checked` or `plugin:@typescript-eslint/strict-type-checked`
-- Optionally add `plugin:@typescript-eslint/stylistic-type-checked`
-- Install [eslint-plugin-react](https://github.com/jsx-eslint/eslint-plugin-react) and add `plugin:react/recommended` & `plugin:react/jsx-runtime` to the `extends` list
+## Installation
+
+```bash
+git clone https://github.com/IEvianI/admin-dashboard.git
+cd admin-dashboard
+npm install
+npm run dev
+```
+
+L'application est disponible sur `http://localhost:5173`.
+
+## Build
+
+```bash
+npm run build
+```
